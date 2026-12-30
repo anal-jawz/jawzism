@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--lapis:#15225c;--deep:#0b1233;--bone:#ebe4d3;--dim:#b3b6d3;--yolk:#f7cf4d;
+--niche:polygon(50% 0,100% 12%,100% 100%,0 100%,0 12%)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lapis);color:var(--bone);
+font:1.15rem/1.65 Palatino,"Palatino Linotype","URW Palladio L","Book Antiqua",serif}
+a{color:var(--yolk);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--yolk);outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.6rem;padding:.8rem 5vw;
+background:var(--deep)}
+nav a{text-decoration:none}nav a:hover,nav [aria-current]{text-decoration:underline}
+nav span{width:3.4rem;height:3.4rem;overflow:hidden;clip-path:var(--niche)}
+nav img{display:block;width:227%;margin:-18% 0 0 -64%}
+main{display:grid;gap:2rem 5vw;max-width:76rem;margin:0 auto;padding:3rem 5vw 4rem}
+main>*{min-width:0}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;font-weight:400;margin:0 0 1.5rem;
+overflow-wrap:break-word;text-wrap:balance}
+h2,h3{font-weight:400;line-height:1.2;margin:2.2rem 0 .6rem}
+h2{font-size:1.7rem}h3{font-size:1.35rem}
+article{max-width:38rem}
+.niche{display:block;width:100%;aspect-ratio:1;object-fit:cover;clip-path:var(--niche)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:2rem 1.5rem}
+.doors a{text-decoration:none;text-align:center;line-height:1.3}
+.doors a:hover{text-decoration:underline}.doors img{margin-bottom:.7rem}
+footer{padding:1.4rem 5vw;background:var(--deep);color:var(--dim);font-size:.95rem}
+@media(min-width:56rem){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+main>.niche{position:sticky;top:2rem}.doors{grid-column:1/-1;margin-top:1.5rem}}
