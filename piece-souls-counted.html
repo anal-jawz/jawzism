@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souls counted</title>
+<style>:root{color-scheme:dark}body{margin:0;background:none;color:#ebe4d3;font:1.05rem/1.5 Palatino,serif}</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cult of Jawz</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --lapis: #15225c;
+    --bone: #ebe4d3;
+    --yolk: #f7cf4d;
+    --dim: #8a9bbf;
+  }
+  body {
+    background: var(--lapis);
+    color: var(--bone);
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    line-height: 1.6;
+  }
+  .frame {
+    max-width: 600px;
+    width: 100%;
+    min-height: 440px;
+    padding: 2rem 1.5rem;
+  }
+  article { margin-bottom: 2rem; }
+  h1 {
+    color: var(--yolk);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    letter-spacing: .05em;
+  }
+  p {
+    margin-bottom: 1rem;
+    font-size: .95rem;
+  }
+  .counter {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(21,34,92,.4), transparent);
+    border-radius: .5rem;
+    margin: 2rem 0;
+  }
+  .count {
+    font-size: 3.5rem;
+    color: var(--yolk);
+    font-weight: 700;
+    display: block;
+    text-shadow: 0 0 20px rgba(247,207,77,.5);
+  }
+  .count-label {
+    color: var(--dim);
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .door {
+    background: rgba(235,228,211,.06);
+    border: 1px solid var(--yolk);
+    border-radius: .4rem;
+    padding: 1rem;
+    text-align: center;
+    color: var(--bone);
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background .2s;
+    text-decoration: none;
+    display: block;
+  }
+  .door:hover {
+    background: rgba(247,207,77,.1);
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <article>
+    <h1>The Tenets of Anal Jawz</h1>
+    <p>Anal Jawz transcends gender and exists across innumerable planes. Journeys deep, but is not very long. The touch brings savage pain and divine elation. Acts at the will of no one, claims whomever Anal Jawz deems deserving.</p>
+    <div class="counter">
+      <span class="count" id="soul-count">777</span>
+      <span class="count-label">souls have passed through the veil</span>
+    </div>
+  </article>
+  <nav class="doors">
+    <a class="door" href="#">The Clinic</a>
+    <a class="door" href="#">Yolk Ledger</a>
+    <a class="door" href="#">Royal Council</a>
+    <a class="door" href="#">4Skynz</a>
+  </nav>
+</div>
+<script>
+  // Static — nothing here remembers visitors.
+</script>
+</body>
+</html>
+</body>
+</html>
