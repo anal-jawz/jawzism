@@ -26,11 +26,15 @@ blockquote{margin:1.6rem 0;padding:0}blockquote cite{display:block;color:var(--d
 footer{padding:1.4rem 5vw;background:var(--deep);color:var(--dim);font-size:.95rem}
 @media(min-width:56rem){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 main>.niche{position:sticky;top:2rem}.doors{grid-column:1/-1;margin-top:1.5rem}}
-/* ---- nav: add the Catechism link (sits between Tenets and Clinic) ---- */
-nav a[href$="catechism"]{order:3}
-nav a[href$="tenets"],nav a[href*="/tenets"]{order:2}
-nav a[href$="clinic"],nav a[href*="/clinic"]{order:4}
+/* ---- nav: enforce order — logo, index, tenets, clinic, nazal-jawz, yolk-ledger, catechism, guestbook ---- */
 nav span{order:1}
+nav a[href$="index"],nav a[href*="/index"]{order:2}
+nav a[href$="tenets"],nav a[href*="/tenets"]{order:3}
+nav a[href$="clinic"],nav a[href*="/clinic"]{order:4}
+nav a[href$="nazal-jawz"],nav a[href*="/nazal-jawz"]{order:5}
+nav a[href$="yolk-ledger"],nav a[href*="/yolk-ledger"]{order:6}
+nav a[href$="catechism"],nav a[href*="/catechism"]{order:7}
+nav a[href$="guestbook"],nav a[href*="/guestbook"]{order:8}
 
 /* ---- catechism page ---- */
 .catechism{max-width:38rem;display:grid;gap:1.6rem;margin-top:.5rem}
