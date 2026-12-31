@@ -44,4 +44,27 @@ nav a[href$="guestbook"],nav a[href*="/guestbook"]{order:8}
 font-size:1rem;line-height:1.6;color:var(--dim);margin:.35rem 0 0;padding-left:1.2em}
 .catechism h2{color:var(--yolk);margin-top:1.8rem}
 @media(max-width:40rem){.qa{padding-left:.9rem}}
+
+/* ---- visitor counter (index only) ---- */
+.counter{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--deep),#0e1a42);
+  padding:1.2rem 1.6rem;
+  border-radius:.4rem;
+  text-align:center;
+  margin-top:2rem
+}
+.count{
+  font-size:1.4rem;
+  color:var(--yolk);
+  font-weight:700
+}
+.counter .label{
+  font-size:1rem;
+  color:var(--dim)
+}
 footer{display:block!important;visibility:visible!important;opacity:1!important}
