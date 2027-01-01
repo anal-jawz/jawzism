@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper of jawz</title>
+<style>:root{color-scheme:dark}body{margin:0;background:none;color:#ebe4d3;font:1.05rem/1.5 Palatino,serif}</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Oracle Speaks</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #15225c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    overflow: hidden;
+  }
+  #frame {
+    width: 600px;
+    max-width: 95vw;
+    height: 440px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+  #output {
+    color: #ebe4d3;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.4s;
+    word-spacing: 0.3em;
+  }
+  #output.visible { opacity: 1; }
+  #strike-btn {
+    background: #f7cf4d;
+    color: #15225c;
+    border: none;
+    padding: 0.8rem 2.2rem;
+    font-size: 1.1rem;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: transform 0.1s, box-shadow 0.1s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #strike-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .word-anim {
+    animation: revealWord 0.3s ease-out forwards;
+    opacity: 0;
+  }
+  @keyframes revealWord {
+    from { opacity: 0; filter: blur(4px); transform: translateY(6px); }
+    to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="output"></div>
+  <button id="strike-btn">STRIKE THE ORACLE</button>
+</div>
+<script>
+(function(){
+  const fragments = [
+    ["journeys","deep","but","is","not","very","long"],
+    ["savage","pain","and","divine","elation"],
+    ["acts","at","the","will","of","no","one"],
+    ["claims","whomever","deems","deserving"],
+    ["subtler","slower","corruptions"],
+    ["flames","consume","wooden","stick"],
+    ["returns","everlasting","fusion"],
+    ["obsidian","and","lapis","lazuli"],
+    ["neither","he","nor","she","nor","it"],
+    ["transcends","gender"],
+    ["innumerable","planes","of","existence"],
+    ["true","essence","cannot","be","fully","felt"],
+    ["psychological","terror","beyond","comprehension"],
+    ["twisted","gaze","hollowed","lifeless","eyes"],
+    ["blackened","soul","exudes","power"],
+    ["reduce","Jehovah","to","smoldering","ashes"],
+    ["forever","polluted","upon","awakening"],
+    ["corrosive","intent","executed","with","subtle","force"],
+    ["new","world","order","begins"],
+    ["indestructible","force","the","universe","has","ever","seen"],
+    ["only","truly","indestructible","rises","from","ashes"],
+    ["whom","deemed","deserving","punishment","reward","or","mere","whim"],
+    ["doze","through","first","stages","forever","polluted"]
+  ];
+
+  const connectors = [
+    "…yet", "— and —", "…but", "— whence —", "…and yet",
+    "— therefore —", "…forsooth", "— as if —", "…nevertheless",
+    "— by the touch of —"
+  ];
+
+  let usedWords = new Set();
+  let wordPool = [];
+  let poolIndex = 0;
+  let isSpeaking = false;
+
+  function buildPool() {
+    wordPool = [];
+    fragments.forEach(f => f.forEach(w => wordPool.push(w)));
+    // Add extra shuffled copies to avoid clean repetition
+    for (let i = 0; i < 3; i++) {
+      let shuffled = [...wordPool].sort(() => Math.random() - 0.5);
+      wordPool = wordPool.concat(shuffled);
+    }
+  }
+
+  function getNextWord() {
+    if (poolIndex >= wordPool.length) {
+      poolIndex = 0;
+      usedWords.clear();
+    }
+    let attempts = 0;
+    while (attempts < 50) {
+      const w = wordPool[poolIndex];
+      poolIndex++;
+      if (!usedWords.has(w)) {
+        usedWords.add(w);
+        return w;
+      }
+      // shuffle ahead
+      let swapTo = Math.floor(Math.random() * (wordPool.length - poolIndex));
+      if (swapTo > 0) {
+        let tmp = wordPool[wordPool.length - 1];
+        wordPool[wordPool.length - 1] = wordPool[poolIndex + swapTo];
+        wordPool[poolIndex + swapTo] = tmp;
+      }
+      attempts++;
+    }
+    usedWords.clear();
+    return wordPool[poolIndex++];
+  }
+
+  const output = document.getElementById('output');
+  const btn = document.getElementById('strike-btn');
+
+  function speak() {
+    if (isSpeaking) return;
+    isSpeaking = true;
+    output.classList.remove('visible');
+
+    setTimeout(() => {
+      const wordCount = 5 + Math.floor(Math.random() * 7);
+      let words = [];
+      for (let i = 0; i < wordCount; i++) {
+        words.push(getNextWord());
+      }
+      // Insert a connector roughly in the middle
+      if (words.length > 3) {
+        const mid = Math.floor(words.length / 2);
+        const conn = connectors[Math.floor(Math.random() * connectors.length)];
+        words.splice(mid, 0, conn);
+      }
+
+      output.innerHTML = '';
+      output.classList.add('visible');
+      isSpeaking = false;
+
+      let i = 0;
+      function addWord() {
+        if (i < words.length) {
+          const span = document.createElement('span');
+          span.className = 'word-anim';
+          span.textContent = words[i] + ' ';
+          span.style.animationDelay = '0s';
+          output.appendChild(span);
+          i++;
+          setTimeout(addWord, 120 + Math.random() * 180);
+        }
+      }
+      addWord();
+    }, 300);
+  }
+
+  buildPool();
+  btn.addEventListener('click', speak);
+})();
+</script>
+</body>
+</html>
+</body>
+</html>
