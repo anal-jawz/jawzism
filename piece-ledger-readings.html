@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger readings</title>
+<style>:root{color-scheme:dark}body{margin:0;background:none;color:#ebe4d3;font:1.05rem/1.5 Palatino,serif}</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Yolk Ledger</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#15225c;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:Georgia,serif}
+#frame{width:600px;max-width:95vw;height:440px;background:#1a2a6b;border:2px solid #f7cf4d;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;text-align:center;position:relative;overflow:hidden}
+#title{color:#ebe4d3;font-size:1.6em;margin-bottom:18px;letter-spacing:2px;text-shadow:0 0 6px #f7cf4d55}
+#reading{color:#ebe4d3;font-size:1.05em;line-height:1.6;min-height:120px;display:flex;align-items:center;justify-content:center;padding:0 10px;opacity:0;transition:opacity .8s ease}
+#reading.show{opacity:1}
+#btn{background:#f7cf4d;color:#15225c;border:none;padding:12px 28px;font-size:1em;border-radius:4px;cursor:pointer;margin-top:16px;font-family:Georgia,serif;letter-spacing:1px;transition:transform .1s}
+#btn:active{transform:scale(.95)}
+#svg-wrap{position:absolute;top:10px;right:14px;opacity:.25}
+</style>
+</head>
+<body>
+<div id="frame">
+<div id="svg-wrap">
+<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#f7cf4d" stroke-width="2"/><circle cx="24" cy="24" r="10" fill="#f7cf4d" opacity=".6"/></svg>
+</div>
+<div id="title">The Yolk Ledger</div>
+<div id="reading"></div>
+<button id="btn">Consult the Ledger</button>
+</div>
+<script>
+const openings=[
+"In a timeline where Celina's streets run gold,",
+"Across parallel branches the Council has decreed:",
+"The Ledger records a divergence near the Clinic's founding—",
+"In one thread of existence, the flames have not yet come—",
+"A reading surfaces from the obsidian seam of fate:",
+];
+const middles=[
+"the Clinic stands vast, its signs multiplying without end.",
+"a single disciple tends the register; the Council watches in silence.",
+"the Royal Council dissolves into ash and petty quarrels.",
+"4Skynz clinics flourish beyond the borders of Tennessee.",
+"the storefront darkens; the records are moved to a lower vault.",
+"a new order rises—obsidian fused with lapis, imperishable.",
+"petitioners arrive unbidden, seeking marks never granted.",
+"the money flows backward through the Ledger, unpaid.",
+];
+const closings=[
+"So it was. So it may yet be.",
+"The Yolk Ledger does not mourn; it merely records.",
+"This branch remains unwritten. Choose accordingly.",
+"Anal Jawz has seen this and looked away.",
+"Nazal Jawz smiles at the subtlety of such collapse.",
+"The wood endures. The rest is foretold.",
+"What burns will return denser, darker, indestructible.",
+"Let this omen settle like sediment in the vault.",
+];
+const readingEl=document.getElementById("reading");
+const btn=document.getElementById("btn");
+let busy=false;
+btn.addEventListener("click",()=>{
+if(busy)return;
+busy=true;
+readingEl.classList.remove("show");
+setTimeout(()=>{
+const o=openings[Math.floor(Math.random()*openings.length)];
+const m=middles[Math.floor(Math.random()*middles.length)];
+const c=closings[Math.floor(Math.random()*closings.length)];
+readingEl.textContent=o+" "+m+" "+c;
+readingEl.classList.add("show");
+busy=false;
+},400);
+});
+</script>
+</body>
+</html>
+</body>
+</html>
